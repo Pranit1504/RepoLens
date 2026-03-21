@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: repolens-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: repolens
+    ports:
+      - "5432:5432"
+    volumes:
+      - repolens_pgdata:/var/lib/postgresql/data
+
+volumes:
+  repolens_pgdata:
