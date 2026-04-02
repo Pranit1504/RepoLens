@@ -1,11 +1,10 @@
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    anthropic_api_key: str = ""
+    openai_api_key: str = ""
     database_url: str = ""
     embedding_model: str = "all-MiniLM-L6-v2"
-    llm_provider: str = "claude"
-    llm_model: str = "claude-haiku-4-5-20251001"
+    llm_model: str = "gpt-3.5-turbo"
 
     class Config:
         env_file = ".env"
