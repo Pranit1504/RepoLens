@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.db.database import init_db
-from app.api.routes import ingest
+from app.api.routes import ingest, query
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,6 +16,7 @@ app = FastAPI(
 )
 
 app.include_router(ingest.router, prefix="/api", tags=["Ingestion"])
+app.include_router(query.router, prefix="/api", tags=["Query"])
 
 @app.get("/health")
 async def health_check():
