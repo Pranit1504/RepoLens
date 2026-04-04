@@ -1,8 +1,11 @@
 from openai import OpenAI
 from app.config import settings
 
-client = OpenAI(api_key=settings.openai_api_key)
-
+# Groq uses OpenAI-compatible API — just different base_url
+client = OpenAI(
+    api_key=settings.openai_api_key,
+    base_url="https://api.groq.com/openai/v1"
+)
 
 def build_prompt(question: str, context_chunks: list[dict]) -> str:
     """
